@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOVE ROYALE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#080808;
+color:white;
+font-family:Montserrat,sans-serif;
+overflow-x:hidden;
+}
+
+video{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.hero{
+height:100vh;
+position:relative;
+overflow:hidden;
+}
+
+.hero video{
+position:absolute;
+inset:0;
+z-index:1;
+}
+
+.overlay{
+position:absolute;
+inset:0;
+background:linear-gradient(
+to bottom,
+rgba(0,0,0,.4),
+rgba(0,0,0,.7)
+);
+z-index:2;
+}
+
+.hero-content{
+position:relative;
+z-index:3;
+height:100%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.logo{
+font-family:Cinzel,serif;
+font-size:clamp(3rem,8vw,7rem);
+font-weight:900;
+letter-spacing:5px;
+text-shadow:0 0 30px rgba(255,215,0,.5);
+}
+
+.subtitle{
+font-size:clamp(1rem,2vw,1.4rem);
+margin-top:15px;
+opacity:.9;
+}
+
+.quote{
+margin-top:40px;
+max-width:800px;
+font-size:clamp(1rem,2vw,1.3rem);
+line-height:1.8;
+}
+
+.btn{
+margin-top:40px;
+padding:18px 40px;
+background:gold;
+border:none;
+font-weight:700;
+font-size:1rem;
+cursor:pointer;
+border-radius:50px;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+}
+
+section{
+padding:100px 20px;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+}
+
+.title{
+font-family:Cinzel,serif;
+font-size:clamp(2rem,5vw,4rem);
+text-align:center;
+margin-bottom:60px;
+}
+
+.characters{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+}
+
+.card{
+background:#111;
+border:1px solid #222;
+border-radius:20px;
+overflow:hidden;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card img{
+width:100%;
+height:500px;
+object-fit:cover;
+}
+
+.card-content{
+padding:30px;
+}
+
+.card h3{
+font-family:Cinzel,serif;
+font-size:2rem;
+margin-bottom:15px;
+}
+
+.card p{
+line-height:1.8;
+opacity:.9;
+}
+
+.story{
+max-width:900px;
+margin:auto;
+text-align:center;
+font-size:1.3rem;
+line-height:2;
+}
+
+.countdown{
+display:flex;
+justify-content:center;
+gap:30px;
+flex-wrap:wrap;
+}
+
+.time-box{
+width:180px;
+height:180px;
+background:#111;
+border-radius:20px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+.number{
+font-size:4rem;
+font-weight:700;
+}
+
+.label{
+margin-top:10px;
+opacity:.7;
+}
+
+.final{
+position:relative;
+height:80vh;
+background:url("castle.jpg") center/cover;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.final::before{
+content:"";
+position:absolute;
+inset:0;
+background:rgba(0,0,0,.65);
+}
+
+.final-content{
+position:relative;
+z-index:2;
+text-align:center;
+padding:20px;
+}
+
+.final h2{
+font-family:Cinzel,serif;
+font-size:clamp(2rem,5vw,5rem);
+margin-bottom:30px;
+}
+
+.final p{
+font-size:1.4rem;
+line-height:2;
+}
+
+footer{
+padding:50px 20px;
+text-align:center;
+background:#050505;
+}
+
+@media(max-width:768px){
+
+.characters{
+grid-template-columns:1fr;
+}
+
+.card img{
+height:400px;
+}
+
+.time-box{
+width:130px;
+height:130px;
+}
+
+.number{
+font-size:2.5rem;
+}
+
+.story{
+font-size:1.1rem;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<section class="hero">
+
+<video autoplay muted loop playsinline>
+<source src="trailer.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<div class="hero-content">
+
+<div class="logo">LOVE ROYALE</div>
+
+<div class="subtitle">
+Королевская свадьба века
+</div>
+
+<div class="quote">
+За годы существования королевства было проведено тысячи сражений...<br><br>
+Но никто не ожидал главного события сезона.
+</div>
+
+<button class="btn" onclick="document.getElementById('trailer').scrollIntoView()">
+Смотреть историю
+</button>
+
+</div>
+</section>
+
+<section id="trailer">
+<div class="container">
+
+<h2 class="title">
+Главные герои
+</h2>
+
+<div class="characters">
+
+<div class="card">
+<img src="king.jpg" alt="">
+<div class="card-content">
+<h3>Король</h3>
+<p>
+Нашёл свою королеву и впервые в истории объявил любовь важнее любой битвы.
+</p>
+</div>
+</div>
+
+<div class="card">
+<img src="queen.jpg" alt="">
+<div class="card-content">
+<h3>Принцесса</h3>
+<p>
+Метко попала прямо в сердце и навсегда изменила судьбу королевства.
+</p>
+</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="title">
+Сюжет
+</h2>
+
+<div class="story">
+
+После многих лет поисков судьба свела двух героев.
+
+Их союз оказался сильнее любых заклинаний.
+
+Сегодня начинается самое большое приключение их жизни.
+
+Король нашёл свою королеву.
+
+И впервые в истории...
+
+Вместо войны была объявлена любовь.
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="title">
+До премьеры осталось
+</h2>
+
+<div class="countdown">
+
+<div class="time-box">
+<div class="number" id="days">0</div>
+<div class="label">Дней</div>
+</div>
+
+<div class="time-box">
+<div class="number" id="hours">0</div>
+<div class="label">Часов</div>
+</div>
+
+<div class="time-box">
+<div class="number" id="minutes">0</div>
+<div class="label">Минут</div>
+</div>
+
+<div class="time-box">
+<div class="number" id="seconds">0</div>
+<div class="label">Секунд</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="final">
+
+<div class="final-content">
+
+<h2>
+Королевская свадьба века
+</h2>
+
+<p>
+Всё ради одного дня.<br>
+Самой ожидаемой премьеры сезона.
+</p>
+
+</div>
+
+</section>
+
+<footer>
+
+LOVE ROYALE © 2026
+
+</footer>
+
+<script>
+
+const weddingDate = new Date("2026-08-15T15:00:00").getTime();
+
+function updateTimer(){
+
+const now = new Date().getTime();
+const distance = weddingDate - now;
+
+const days = Math.floor(distance/(1000*60*60*24));
+const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+const minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+const seconds = Math.floor((distance%(1000*60))/1000);
+
+document.getElementById("days").innerHTML = days;
+document.getElementById("hours").innerHTML = hours;
+document.getElementById("minutes").innerHTML = minutes;
+document.getElementById("seconds").innerHTML = seconds;
+
+}
+
+setInterval(updateTimer,1000);
+updateTimer();
+
+</script>
+
+</body>
+</html>
